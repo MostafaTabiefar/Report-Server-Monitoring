@@ -1,0 +1,124 @@
+<div dir="rtl">
+
+<div align="center">
+
+# داشبورد مانیتورینگ Report Server
+
+**داشبورد Power BI برای اینکه بدانید چه کسانی از Power BI Report Server استفاده می‌کنند، چطور از آن استفاده می‌کنند و چه چیزهایی نیاز به رسیدگی دارد.**
+
+[![Power BI](https://img.shields.io/badge/Power%20BI-Report%20Server-F2C811?logo=powerbi&logoColor=black)](https://learn.microsoft.com/power-bi/report-server/)
+[![SQL Server](https://img.shields.io/badge/T--SQL-SQL%20Server-CC2927?logo=microsoftsqlserver&logoColor=white)](queries)
+[![Version](https://img.shields.io/badge/version-2.13-1E88E5)](dashboard)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+[English](README.md) · **فارسی**
+
+<img src="assets/screenshots/03-usage-overview.png" alt="صفحه‌ی نمای کلی استفاده" width="900">
+
+</div>
+
+---
+
+## چرا این داشبورد؟
+
+Power BI Report Server همه‌ی بازدیدها، اجرای Subscriptionها و دسترسی‌ها را در دیتابیس خودش ثبت می‌کند، ولی ابزاری برای دیدن و تحلیل این داده‌ها ندارد. این داشبورد آن داده‌ها را به جواب سؤال‌های مدیران سرور و تیم‌های BI تبدیل می‌کند:
+
+- **میزان استفاده:** کدام داشبوردها واقعاً استفاده می‌شوند، توسط چند نفر و در چه ساعت‌هایی؟
+- **پاک‌سازی:** کدام داشبوردها ماه‌هاست که باز نشده‌اند؟
+- **امنیت:** چه کسی به چه چیزی دسترسی دارد و کدام آیتم‌ها برای `Everyone` باز هستند؟
+- **پایداری:** کدام Refreshهای زمان‌بندی‌شده خطا می‌دهند یا بیش از حد طول می‌کشند؟
+
+## امکانات
+
+| | امکان | توضیح |
+|---|---|---|
+| 📊 | **تحلیل استفاده** | تعداد بازدید، کاربران فعال و داشبوردهای فعال، روند روزانه و Heat Map روز هفته × ساعت |
+| 👥 | **رفتار کاربران** | بازدید هر کاربر، تعداد کاربران یکتا در هر ساعت و آخرین بازدید هر کاربر از هر داشبورد |
+| 🔐 | **بررسی دسترسی‌ها** | کاربران دارای دسترسی به هر داشبورد، کاربران فعال در مقابل غیرفعال، و داشبوردهای قابل دسترس برای `Everyone` |
+| 🔄 | **مانیتورینگ Refresh** | وضعیت، زمان آخرین اجرا و میانگین مدت اجرای هر Subscription و Scheduled Refresh |
+| 🗂️ | **فهرست داشبوردها** | سازنده، تاریخ ساخت و ویرایش، حجم و آخرین بازدید هر داشبورد |
+| 📅 | **بازه‌ی زمانی منعطف** | فیلتر یک‌کلیکی برای امروز، ۷، ۳۰ و ۹۰ روز، ۶ ماه اخیر و از ابتدای سال |
+| 🌐 | **دو زبانه** | نسخه‌ی فارسی و انگلیسی گزارش |
+
+## تصاویر
+
+> همه‌ی تصاویر با داده‌ی تستی تهیه شده‌اند. توضیح هر تصویر در [README انگلیسی](README.md#screenshots) آمده است.
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/01-home.png" alt="صفحه‌ی اصلی"><p align="center"><b>صفحه‌ی اصلی</b></p></td>
+    <td width="50%"><img src="assets/screenshots/02-kpi-overview.png" alt="شاخص‌های کلیدی"><p align="center"><b>شاخص‌های کلیدی</b></p></td>
+  </tr>
+  <tr>
+    <td><img src="assets/screenshots/03-usage-overview.png" alt="نمای کلی استفاده"><p align="center"><b>نمای کلی استفاده</b></p></td>
+    <td><img src="assets/screenshots/04-users-and-access.png" alt="کاربران و دسترسی‌ها"><p align="center"><b>کاربران و دسترسی‌ها</b></p></td>
+  </tr>
+  <tr>
+    <td><img src="assets/screenshots/05-dashboards-detail.png" alt="جزئیات داشبوردها"><p align="center"><b>جزئیات داشبوردها</b></p></td>
+    <td><img src="assets/screenshots/06-schedule-refresh-monitoring.png" alt="مانیتورینگ Refresh"><p align="center"><b>مانیتورینگ Refreshهای زمان‌بندی‌شده</b></p></td>
+  </tr>
+</table>
+
+## شروع سریع
+
+۱. یکی از فایل‌های `.pbix` را از پوشه‌ی [`dashboard/`](dashboard) دانلود کنید (نسخه‌ی `FA` فارسی است) و با Power BI Desktop مخصوص Report Server باز کنید.
+
+۲. از مسیر *Home ← Transform data ← Edit parameters* مقدار **Server** و **Database** (مثلاً `PBIReportServer`) را وارد کنید.
+
+۳. روی **Refresh** بزنید تا داده‌های سرور شما بارگذاری شود.
+
+راهنمای کامل، شامل پیش‌نیازها و رفع اشکال: **[How to use the dashboard](docs/how-to-use.md)** (انگلیسی)
+
+> [!TIP]
+> سرور به‌طور پیش‌فرض فقط **۶۰ روز** از تاریخچه‌ی اجرا را نگه می‌دارد. برای اینکه نمای ۶ ماهه و سالانه کامل باشد، این مقدار را به ۳۶۶ روز افزایش دهید. توضیحات در [Execution log retention](docs/execution-log-retention.md).
+
+## تعریف شاخص‌ها
+
+| شاخص | تعریف |
+|---|---|
+| **بازدید (Visit)** | هر بار اجرای یک داشبورد توسط کاربر، یعنی باز کردن یا Refresh کردن آن در مرورگر. سرور این دو را یکسان ثبت می‌کند و قابل تفکیک نیستند. |
+| **تعداد بازدید** | مجموع بازدیدها در بازه‌ی انتخابی |
+| **کاربران فعال** | تعداد کاربران یکتایی که در بازه‌ی انتخابی دست‌کم یک داشبورد را باز کرده‌اند |
+| **داشبوردهای فعال** | تعداد داشبوردهای یکتایی که در بازه‌ی انتخابی دست‌کم یک بار باز شده‌اند |
+| **کاربران دارای دسترسی** | تعداد کاربران یکتایی که روی داشبورد نقش (Role) دارند |
+| **درصد بازدید موفق** | سهم بازدیدهایی که بدون خطا انجام شده‌اند |
+| **میانگین بازدید روزانه** | تعداد بازدید تقسیم بر تعداد روزهای بازه |
+| **داشبوردهای با دسترسی Everyone** | داشبوردهایی که گروه `Everyone` روی آن‌ها دسترسی دارد. این موارد را از نظر اشتراک‌گذاری بیش از حد بررسی کنید. |
+| **خطا در Refresh** | Subscriptionها و Refreshهای زمان‌بندی‌شده‌ای که آخرین اجرای آن‌ها ناموفق بوده است |
+
+## مدل داده
+
+<img src="assets/data-model.png" alt="مدل داده‌ی ستاره‌ای داشبورد" width="850">
+
+## کوئری‌های SQL
+
+اگر داده‌ها را بدون Power BI لازم دارید، پوشه‌ی [`queries/`](queries) شامل کوئری‌های T-SQL مستقلی است که می‌توانید در SSMS اجرا کنید:
+
+| کوئری | پاسخ به |
+|---|---|
+| [Subscription monitoring](queries/subscription-monitoring.sql) | کدام Refreshها خطا می‌دهند و چقدر طول می‌کشند؟ |
+| [User access](queries/user-access.sql) | چه کسی به هر آیتم دسترسی دارد و آخرین بار کی آن را باز کرده؟ |
+| [Unused dashboards](queries/unused-dashboards.sql) | کدام داشبوردها در *N* روز اخیر باز نشده‌اند؟ |
+| [Execution log retention](queries/execution-log-retention.sql) | سرور چند روز تاریخچه نگه می‌دارد؟ |
+
+## پیش‌نیازها
+
+- Power BI Report Server و Power BI Desktop مخصوص Report Server
+- دسترسی خواندن (`db_datareader`) روی دیتابیس Report Server
+
+## مشارکت
+
+پیشنهاد، گزارش باگ و بهبود با کمال میل پذیرفته می‌شود. یک [Issue](https://github.com/MostafaTabiefar/Report-Server-Monitoring/issues) باز کنید یا Pull Request بفرستید.
+
+## سازنده
+
+**Mostafa Tabiefar**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mostafa%20Tabiefar-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/in/mostafa-tabiefar)
+[![GitHub](https://img.shields.io/badge/GitHub-MostafaTabiefar-181717?logo=github)](https://github.com/MostafaTabiefar)
+
+## مجوز
+
+این پروژه تحت [مجوز MIT](LICENSE) منتشر شده است.
+
+</div>
