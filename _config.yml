@@ -1,0 +1,20 @@
+# GitHub Pages settings. Used only when Pages is turned on for this repository
+# (Settings -> Pages -> Deploy from branch: main, / (root)).
+title: Power BI Report Server Monitoring Dashboard
+description: >-
+  Power BI dashboard and T-SQL queries to monitor Power BI Report Server:
+  report usage, active users, user access, Everyone permissions and scheduled
+  refresh failures from the ReportServer catalog and execution log.
+author: Mostafa Tabiefar
+lang: en
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/social-preview.png   # og:image / twitter:image for every page
+theme: jekyll-theme-cayman
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+kramdown:
+  parse_block_html: true   # render Markdown inside the centered <div> blocks of the READMEs

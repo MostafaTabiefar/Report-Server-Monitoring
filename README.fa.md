@@ -2,18 +2,18 @@
 
 <div align="center">
 
-# داشبورد مانیتورینگ Report Server
+# داشبورد مانیتورینگ Power BI Report Server
 
-**داشبورد Power BI برای اینکه بدانید چه کسانی از Power BI Report Server استفاده می‌کنند، چطور از آن استفاده می‌کنند و چه چیزهایی نیاز به رسیدگی دارد.**
+**داشبورد Power BI و کوئری‌های T-SQL برای اینکه بدانید چه کسانی از Power BI Report Server استفاده می‌کنند، چطور از آن استفاده می‌کنند، چه کسی به چه چیزی دسترسی دارد و کدام Refreshهای زمان‌بندی‌شده خطا می‌دهند.**
 
 [![Power BI](https://img.shields.io/badge/Power%20BI-Report%20Server-F2C811?logo=powerbi&logoColor=black)](https://learn.microsoft.com/power-bi/report-server/)
-[![SQL Server](https://img.shields.io/badge/T--SQL-SQL%20Server-CC2927?logo=microsoftsqlserver&logoColor=white)](queries)
-[![Version](https://img.shields.io/badge/version-2.13-1E88E5)](dashboard)
+[![SQL Server](https://img.shields.io/badge/T--SQL-SQL%20Server-CC2927?logo=microsoftsqlserver&logoColor=white)](https://github.com/MostafaTabiefar/Report-Server-Monitoring/tree/main/queries)
+[![Version](https://img.shields.io/badge/version-2.13-1E88E5)](https://github.com/MostafaTabiefar/Report-Server-Monitoring/tree/main/dashboard)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 [English](README.md) · **فارسی**
 
-<img src="assets/screenshots/03-usage-overview.png" alt="صفحه‌ی نمای کلی استفاده" width="900">
+<img src="assets/screenshots/03-usage-overview.png" alt="داشبورد مانیتورینگ Power BI Report Server: روند بازدیدها، Heat Map روز و ساعت و ۱۰ داشبورد پربازدید" width="900">
 
 </div>
 
@@ -61,7 +61,7 @@ Power BI Report Server همه‌ی بازدیدها، اجرای Subscriptionه�
 
 ## شروع سریع
 
-۱. یکی از فایل‌های `.pbix` را از پوشه‌ی [`dashboard/`](dashboard) دانلود کنید (نسخه‌ی `FA` فارسی است) و با Power BI Desktop مخصوص Report Server باز کنید.
+۱. یکی از فایل‌های `.pbix` را از پوشه‌ی [`dashboard/`](https://github.com/MostafaTabiefar/Report-Server-Monitoring/tree/main/dashboard) دانلود کنید (نسخه‌ی `FA` فارسی است) و با Power BI Desktop مخصوص Report Server باز کنید.
 
 ۲. از مسیر *Home ← Transform data ← Edit parameters* مقدار **Server** و **Database** (مثلاً `PBIReportServer`) را وارد کنید.
 
@@ -69,8 +69,7 @@ Power BI Report Server همه‌ی بازدیدها، اجرای Subscriptionه�
 
 راهنمای کامل، شامل پیش‌نیازها و رفع اشکال: **[How to use the dashboard](docs/how-to-use.md)** (انگلیسی)
 
-> [!TIP]
-> سرور به‌طور پیش‌فرض فقط **۶۰ روز** از تاریخچه‌ی اجرا را نگه می‌دارد. برای اینکه نمای ۶ ماهه و سالانه کامل باشد، این مقدار را به ۳۶۶ روز افزایش دهید. توضیحات در [Execution log retention](docs/execution-log-retention.md).
+> **نکته:** سرور به‌طور پیش‌فرض فقط **۶۰ روز** از تاریخچه‌ی اجرا را نگه می‌دارد. برای اینکه نمای ۶ ماهه و سالانه کامل باشد، این مقدار را به ۳۶۶ روز افزایش دهید. توضیحات در [Execution log retention](docs/execution-log-retention.md).
 
 ## تعریف شاخص‌ها
 
@@ -88,11 +87,11 @@ Power BI Report Server همه‌ی بازدیدها، اجرای Subscriptionه�
 
 ## مدل داده
 
-<img src="assets/data-model.png" alt="مدل داده‌ی ستاره‌ای داشبورد" width="850">
+<img src="assets/data-model.png" alt="مدل داده‌ی ستاره‌ای داشبورد مانیتورینگ Power BI Report Server" width="850">
 
 ## کوئری‌های SQL
 
-اگر داده‌ها را بدون Power BI لازم دارید، پوشه‌ی [`queries/`](queries) شامل کوئری‌های T-SQL مستقلی است که می‌توانید در SSMS اجرا کنید:
+اگر داده‌ها را بدون Power BI لازم دارید، پوشه‌ی [`queries/`](queries/README.md) شامل کوئری‌های T-SQL مستقلی است که می‌توانید در SSMS اجرا کنید:
 
 | کوئری | پاسخ به |
 |---|---|
@@ -101,10 +100,30 @@ Power BI Report Server همه‌ی بازدیدها، اجرای Subscriptionه�
 | [Unused dashboards](queries/unused-dashboards.sql) | کدام داشبوردها در *N* روز اخیر باز نشده‌اند؟ |
 | [Execution log retention](queries/execution-log-retention.sql) | سرور چند روز تاریخچه نگه می‌دارد؟ |
 
+## پرسش‌های متداول
+
+**آیا چیزی روی سرور گزارش تغییر می‌کند؟**
+
+خیر. همه‌چیز فقط خواندنی است، به‌جز دستور اختیاری `UPDATE` در [`execution-log-retention.sql`](queries/execution-log-retention.sql) که خودتان اجرا می‌کنید.
+
+**برای گزارش‌های Paginated (SSRS) چه کنم؟**
+
+از پروژه‌ی **[SSRS Monitoring](https://github.com/MostafaTabiefar/Reporting-Service-SSRS-Monitoring)** استفاده کنید که مخصوص SQL Server Reporting Services است: اجرای گزارش‌ها، مشاهده در مقابل خروجی، گزارش‌های کند و خطای Subscriptionها.
+
+**چرا باز کردن و Refresh کردن داشبورد از هم جدا نمی‌شوند؟**
+
+سرور هر دو را در لاگ اجرا یکسان ثبت می‌کند، بنابراین داشبورد هر دو را یک **بازدید** حساب می‌کند.
+
 ## پیش‌نیازها
 
 - Power BI Report Server و Power BI Desktop مخصوص Report Server
 - دسترسی خواندن (`db_datareader`) روی دیتابیس Report Server
+
+## پروژه‌های مرتبط
+
+- **[SSRS Monitoring](https://github.com/MostafaTabiefar/Reporting-Service-SSRS-Monitoring)**: داشبورد مانیتورینگ برای SQL Server Reporting Services (SSRS)
+- **[تقویم شمسی در Power Query](https://github.com/MostafaTabiefar/Shamsi-Persian-Calendar-in-Power-Query)**: جدول تاریخ شمسی برای Power BI و Excel
+- **[DAX Best Practices](https://github.com/MostafaTabiefar/DAX-Best-Practices)**: الگوهای آماده‌ی DAX برای Power BI
 
 ## مشارکت
 
