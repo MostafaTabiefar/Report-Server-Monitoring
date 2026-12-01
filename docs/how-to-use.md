@@ -14,7 +14,7 @@ from your data after the first refresh.
 
 ## Step 1: Pick a version and open it
 
-Download one of the files in [`dashboard/`](../dashboard) and open it in Power BI Desktop:
+Download one of the files in [`dashboard/`](https://github.com/MostafaTabiefar/Report-Server-Monitoring/tree/main/dashboard) and open it in Power BI Desktop:
 
 | File | Language |
 |---|---|

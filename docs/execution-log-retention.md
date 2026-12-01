@@ -11,8 +11,7 @@ dashboard can never show more history than the log keeps.
 | `0` | Entries are deleted; no history is kept |
 | `-1` | Entries are never deleted (not recommended, see below) |
 
-> [!IMPORTANT]
-> Increasing the value only affects data from now on. Entries that were already
+> **Important:** Increasing the value only affects data from now on. Entries that were already
 > deleted cannot be recovered.
 
 ## How to change it
