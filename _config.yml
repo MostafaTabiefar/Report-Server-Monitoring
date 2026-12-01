@@ -1,6 +1,7 @@
 # GitHub Pages settings. Used only when Pages is turned on for this repository
 # (Settings -> Pages -> Deploy from branch: main, / (root)).
 title: Power BI Report Server Monitoring Dashboard
+tagline: "Usage, Access & Refresh Monitoring"   # short <title> suffix on the home page
 description: >-
   Power BI dashboard and T-SQL queries to monitor Power BI Report Server:
   report usage, active users, user access, Everyone permissions and scheduled
