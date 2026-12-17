@@ -19,9 +19,8 @@
                  Mail profile and the msdb role DatabaseMailUserRole
    How to use  : 1) Run it as it is. @SendMail = 0 only shows the result.
                  2) Set @Recipients (and @MailProfile), then @SendMail = 1.
-                 3) To automate it, paste it in a T-SQL step of a SQL Agent job,
-                    with the catalog as the database of the step. Use the same
-                    interval for the job schedule and @HoursBack.
+                 3) To send it automatically, run create-email-job.sql. It creates
+                    an hourly SQL Agent job with this query.
    Note        : Subscriptions keep only their last result and their start time. A
                  failure is missed if the next run succeeds before this query runs,
                  or if the report itself runs longer than @HoursBack.
@@ -40,7 +39,8 @@ DECLARE @MaxRows      INT          = 100;                      -- Maximum number
 IF @SendMail = 1 AND (@Recipients IS NULL OR @Recipients LIKE '%@example.com%')
     THROW 50000, 'Set @Recipients before you send the e-mail.', 1;
 
-DECLARE @From DATETIME = DATEADD(HOUR, -@HoursBack, GETDATE());
+-- One extra minute, so that a job with the same interval misses nothing between two runs
+DECLARE @From DATETIME = DATEADD(MINUTE, -60 * @HoursBack - 1, GETDATE());
 
 DECLARE @Failed TABLE
 (
