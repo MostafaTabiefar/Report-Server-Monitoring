@@ -100,6 +100,24 @@ Power BI Report Server همه‌ی بازدیدها، اجرای Subscriptionه�
 | [Unused dashboards](queries/unused-dashboards.sql) | کدام داشبوردها در *N* روز اخیر باز نشده‌اند؟ |
 | [Execution log retention](queries/execution-log-retention.sql) | سرور چند روز تاریخچه نگه می‌دارد؟ |
 
+**برای DBA** (از بررسی سلامت سرور شروع کنید):
+
+| کوئری | پاسخ به |
+|---|---|
+| [Server health check](queries/server-health-check.sql) | الان چه مشکلی روی سرور گزارش وجود دارد؟ |
+| [Running now](queries/running-now.sql) | کدام Refreshها در حال اجرا هستند و آیا صف زمان‌بندی گیر کرده؟ |
+| [Failed executions](queries/failed-executions.sql) | چه چیزی، برای چه کسی و چرا خطا می‌دهد؟ |
+| [E-mail failed jobs](queries/email-failed-jobs.sql) | چطور Jobهای خطاخورده‌ی SQL Agent و Refreshهای ناموفق را در یک ایمیل دریافت کنم؟ |
+| [Subscriptions and Agent jobs](queries/subscription-schedules.sql) | هر Job در SQL Agent مربوط به کدام گزارش است و چرا اجرا نشده؟ |
+| [Orphaned Agent jobs](queries/orphaned-agent-jobs.sql) | کدام Jobهای Report Server در SQL Agent بی‌صاحب مانده‌اند و قابل حذف‌اند؟ |
+| [Peak load](queries/peak-load.sql) | سرور چه ساعت‌هایی شلوغ‌تر است و بهترین زمان نگهداری کی است؟ |
+| [Catalog storage](queries/catalog-storage.sql) | چرا دیتابیس Report Server بزرگ شده؟ |
+| [Permission audit](queries/permission-audit.sql) | چه کسانی ادمین‌اند و چه چیزهایی برای `Everyone` باز است؟ |
+| [Recent changes](queries/recent-changes.sql) | قبل از شروع مشکل چه چیزی تغییر کرده؟ |
+| [Slow dashboards](queries/slow-dashboards.sql) | کدام داشبوردها کاربر را معطل می‌کنند و کدام بیشترین بار را روی سرور دارند؟ |
+| [Refresh performance](queries/refresh-performance.sql) | کدام Refreshها خطا می‌دهند، کندتر شده‌اند یا به Timeout نزدیک‌اند؟ |
+| [Data sources](queries/data-sources.sql) | با جابه‌جایی یک منبع یا تغییر رمز آن، کدام گزارش‌ها درگیر می‌شوند؟ |
+
 ## پرسش‌های متداول
 
 **آیا چیزی روی سرور گزارش تغییر می‌کند؟**
