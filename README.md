@@ -118,6 +118,7 @@ stand-alone T-SQL you can run in SSMS against the Report Server catalog database
 | [Running now](queries/running-now.sql) | Which refreshes are running, and is the schedule queue stuck? |
 | [Failed executions](queries/failed-executions.sql) | What fails, for whom, and why? |
 | [E-mail failed jobs](queries/email-failed-jobs.sql) | Can I get one e-mail with every failed SQL Agent job, and with the failed refreshes and subscriptions? |
+| [Create the e-mail job](queries/create-email-job.sql) | How do I get that e-mail automatically every hour? |
 | [Subscriptions and Agent jobs](queries/subscription-schedules.sql) | Which SQL Agent job belongs to which report, and why did it not run? |
 | [Orphaned Agent jobs](queries/orphaned-agent-jobs.sql) | Which Report Server jobs can be removed from SQL Agent? |
 | [Peak load](queries/peak-load.sql) | When is the server busiest, and when is the best maintenance window? |

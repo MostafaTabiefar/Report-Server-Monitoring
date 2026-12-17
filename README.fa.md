@@ -108,6 +108,7 @@ Power BI Report Server همه‌ی بازدیدها، اجرای Subscriptionه�
 | [Running now](queries/running-now.sql) | کدام Refreshها در حال اجرا هستند و آیا صف زمان‌بندی گیر کرده؟ |
 | [Failed executions](queries/failed-executions.sql) | چه چیزی، برای چه کسی و چرا خطا می‌دهد؟ |
 | [E-mail failed jobs](queries/email-failed-jobs.sql) | چطور Jobهای خطاخورده‌ی SQL Agent و Refreshهای ناموفق را در یک ایمیل دریافت کنم؟ |
+| [Create the e-mail job](queries/create-email-job.sql) | چطور این ایمیل هر ساعت به‌صورت خودکار ارسال شود؟ |
 | [Subscriptions and Agent jobs](queries/subscription-schedules.sql) | هر Job در SQL Agent مربوط به کدام گزارش است و چرا اجرا نشده؟ |
 | [Orphaned Agent jobs](queries/orphaned-agent-jobs.sql) | کدام Jobهای Report Server در SQL Agent بی‌صاحب مانده‌اند و قابل حذف‌اند؟ |
 | [Peak load](queries/peak-load.sql) | سرور چه ساعت‌هایی شلوغ‌تر است و بهترین زمان نگهداری کی است؟ |
