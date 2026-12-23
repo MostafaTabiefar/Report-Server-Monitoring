@@ -1,0 +1,4 @@
+interface:
+  display_name: "PBIRS Monitoring"
+  short_description: "Diagnose Report Server usage, refresh and speed"
+  default_prompt: "Use $pbirs-monitoring to investigate failed scheduled refreshes and slow dashboards; start with read-only diagnostics."
