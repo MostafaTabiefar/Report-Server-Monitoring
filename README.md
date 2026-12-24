@@ -193,6 +193,14 @@ Ideas, bug reports and improvements are welcome. Open an
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Mostafa%20Tabiefar-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/in/mostafa-tabiefar)
 [![GitHub](https://img.shields.io/badge/GitHub-MostafaTabiefar-181717?logo=github)](https://github.com/MostafaTabiefar)
 
+## Install the agent skill
+
+```bash
+npx skills add MostafaTabiefar/Report-Server-Monitoring
+```
+
+This adds the skill to Claude Code, Codex, Cursor, Gemini CLI or another agent through the open [skills CLI](https://skills.sh). The skill uses this repository's tools and docs, so also clone the repository (`git clone https://github.com/MostafaTabiefar/Report-Server-Monitoring`) and open your agent in that folder.
+
 ## License
 
 Released under the [MIT License](LICENSE).
